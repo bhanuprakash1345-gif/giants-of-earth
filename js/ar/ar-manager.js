@@ -18,8 +18,8 @@ async function prepareAnimal(animal) {
   viewer.style.display = "none";
   viewer.removeAttribute("ready");
 
-  if (!animal.modelPath) {
-    setStatus("A verified, scale-calibrated 3D model has not been added for this animal yet. The AR camera will become available after its model asset is added and checked.");
+  if (!animal.modelPath || animal.arReady !== true) {
+    setStatus("A verified, scale-calibrated AR model is not available for this animal yet. We will enable AR only after checking its source licence, units, orientation, ground contact and measured dimensions.");
     return;
   }
 
