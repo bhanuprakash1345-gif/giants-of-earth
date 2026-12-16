@@ -1,0 +1,9 @@
+// Approximate prototype dimensions in metres. These are rounded starting estimates,
+// not specimen-specific measurements. Replace with sourced ranges in a later milestone.
+export const animals = [
+  {id:"trex",number:"001",name:"Tyrannosaurus rex",scientific:"Tyrannosaurus rex",era:"LATE CRETACEOUS",period:"Extinct dinosaur",length:12,height:3.8,description:"A powerful, large-bodied theropod dinosaur from the final part of the Cretaceous Period.",type:"theropod",icon:"◈",color:0xb1a078},
+  {id:"mammoth",number:"002",name:"Woolly mammoth",scientific:"Mammuthus primigenius",era:"PLEISTOCENE",period:"Extinct mammal",length:5.5,height:3.4,description:"An Ice Age elephant relative, recognised by its thick coat and long curved tusks.",type:"mammoth",icon:"❋",color:0x9c8668},
+  {id:"sauropod",number:"003",name:"Argentinosaurus",scientific:"Argentinosaurus huinculensis",era:"LATE CRETACEOUS",period:"Extinct dinosaur",length:30,height:7,description:"A giant long-necked sauropod. Its exact dimensions remain uncertain because the fossil record is incomplete.",type:"sauropod",icon:"⌁",color:0x8eaa83},
+  {id:"elephant",number:"004",name:"African bush elephant",scientific:"Loxodonta africana",era:"PRESENT DAY",period:"Modern animal",length:6,height:3.3,description:"The largest living land animal, with a distinctive trunk, broad ears and pillar-like legs.",type:"elephant",icon:"♧",color:0x929b91},
+  {id:"bluewhale",number:"005",name:"Blue whale",scientific:"Balaenoptera musculus",era:"PRESENT DAY",period:"Modern animal",length:27,height:3,description:"The largest animal known to have lived. Its length is easier to appreciate when compared with a familiar object.",type:"whale",icon:"≈",color:0x7399a7}
+];
