@@ -59,3 +59,8 @@ giants-of-earth/
 ## Scientific data policy
 
 Every animal record should eventually include its measurement type, source, uncertainty/range where appropriate, and notes about how the estimate was obtained. Avoid presenting uncertain estimates as exact values.
+
+
+## Deployment
+
+The site is deployed to GitHub Pages using the GitHub Actions workflow in `.github/workflows/deploy.yml`.
