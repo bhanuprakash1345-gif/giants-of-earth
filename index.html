@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Explore the scale of Earth's giants in an immersive 3D comparison experience.">
+  <title>Giants of Earth — See the scale of life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Giants of Earth home"><span class="brand-mark">G<span>·</span>E</span><span class="brand-name">GIANTS <b>OF EARTH</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> FIELD ATLAS <span class="meta-divider">/</span> 001 — SCALE LAB</div>
+      <a class="about-link" href="https://github.com/bhanuprakash1345-gif/giants-of-earth" target="_blank" rel="noreferrer">PROJECT REPOSITORY ↗</a>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span>THE NATURAL HISTORY OF SIZE</span><span class="eyebrow-line"></span><span>EST. 2026</span></div>
+      <h1>Some things are<br><em>hard to imagine.</em></h1>
+      <p class="intro-copy">Step into the scale of Earth's giants. Meet extraordinary animals, then see how they measure up against the world around us.</p>
+    </section>
+
+    <section class="explorer" aria-label="3D animal scale explorer">
+      <aside class="side-panel">
+        <div class="panel-heading"><span>01 / SELECT A GIANT</span><span class="tiny-cross">＋</span></div>
+        <div id="animal-list" class="animal-list"></div>
+        <div class="selection-note"><span class="note-icon">i</span><span>Dimensions are approximate research starting points. Model shapes are illustrative and will be refined with sourced 3D assets.</span></div>
+        <div class="panel-heading reference-heading"><span>02 / REFERENCE SCALE</span></div>
+        <div class="reference-row"><span class="ref-symbol human-symbol">↟</span><span><b>Human</b><small>1.75 m tall</small></span><span class="ref-check">●</span></div>
+        <div class="reference-row"><span class="ref-symbol building-symbol">▥</span><span><b>Building</b><small>15 m tall</small></span><span class="ref-check">●</span></div>
+        <div class="panel-foot">ALL MEASUREMENTS IN METRES <span>↗</span></div>
+      </aside>
+
+      <div class="stage-wrap">
+        <div class="stage-topline"><span><i class="live-dot"></i> LIVE 3D ENVIRONMENT</span><span id="stage-index">SPECIMEN 001</span></div>
+        <div id="scene-container" class="scene-container">
+          <div class="scene-loading" id="scene-loading"><span class="loader"></span><span>PREPARING THE FIELD...</span></div>
+          <div class="scene-hint"><span>↔</span> DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div>
+          <div class="axis-label axis-y">HEIGHT <span>↑</span></div>
+          <div class="scale-legend"><span class="legend-animal"></span> SELECTED ANIMAL <span class="legend-human"></span> HUMAN <span class="legend-building"></span> BUILDING</div>
+        </div>
+        <div class="stage-bottomline"><span>ENVIRONMENT SCALE <b>1:1</b></span><span>THREE.JS <b>WEBGL</b></span><span>INTERACTIVE SPECIMEN VIEW</span></div>
+      </div>
+
+      <aside class="detail-panel">
+        <div class="panel-heading"><span>SPECIMEN PROFILE</span><span class="profile-number" id="profile-number">01</span></div>
+        <div class="era-tag" id="animal-era">LATE CRETACEOUS</div>
+        <h2 id="animal-name">Tyrannosaurus rex</h2>
+        <p class="scientific-name" id="animal-scientific">Tyrannosaurus rex</p>
+        <p class="animal-description" id="animal-description">One of the most recognisable large theropod dinosaurs.</p>
+        <div class="measure-block">
+          <div class="measure-item"><span>TOTAL LENGTH</span><strong id="animal-length">12.0 <small>m</small></strong></div>
+          <div class="measure-item"><span>HIP / SHOULDER HEIGHT</span><strong id="animal-height">3.8 <small>m</small></strong></div>
+        </div>
+        <div class="comparison-block"><div class="comparison-title">A SENSE OF SCALE</div><p id="comparison-copy">About 6.9 times the height of a 1.75 m human when measured by total length.</p><div class="comparison-bar"><span id="comparison-fill"></span></div><div class="bar-labels"><span>HUMAN 1.75 M</span><span id="comparison-value">6.9×</span></div></div>
+        <div class="data-caveat"><b>FIELD NOTE</b><p>Animal dimensions vary between individuals and scientific estimates. Values shown here are rounded illustrative estimates, not exact measurements.</p></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>GIANTS OF EARTH <b>— AN EXPLORATION OF SCALE</b></span><span>BUILT FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
