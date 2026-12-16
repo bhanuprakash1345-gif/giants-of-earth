@@ -5,8 +5,8 @@
 - Primary device: mobile phones.
 - Experiences: a virtual 3D explorer and an AR camera mode in one website.
 - AR scale: true estimated real-world scale, locked by default.
-- Placement: support tap-to-place and automatic placement where the device's AR runtime offers it.
-- Virtual environment: realistic natural environments, with habitat-appropriate scenes.
+- Placement: support both tap-to-place and automatic placement, using whichever modes the device's AR runtime exposes. Do not fake unsupported placement modes.
+- Virtual environment: real-world settings, not fantasy environments. Use grounded landscapes and recognizable natural or built surroundings appropriate to the selected animal; keep a level, measured comparison clearing around the specimen.
 - Desktop: retain the virtual 3D explorer; explain when AR is unavailable.
 
 ## Architecture
@@ -46,6 +46,10 @@ A GLB is not automatically a real-world-scale model. Before AR activation:
 
 ## Current implementation stage
 
+- Product decisions confirmed: true-scale AR, both placement methods where supported, and real-world virtual settings.
+- The virtual explorer now uses a procedural outdoor landscape with rolling terrain, trees, rocks and a level central comparison clearing.
+- AR readiness is explicitly blocked until an asset has passed scale and orientation validation; file presence alone is not enough.
+
 - Existing Three.js virtual explorer retained.
 - Experience switcher and AR screen scaffold added.
 - AR screen checks for the selected GLB before showing a launchable model.
@@ -55,9 +59,8 @@ A GLB is not automatically a real-world-scale model. Before AR activation:
 
 ## Planned milestones
 
-1. Mobile-first navigation and mode switch.
-2. Source and validate a licensed T. rex GLB (and USDZ counterpart if licence and conversion permit).
-3. Validate model scale/orientation and test AR on physical Android/iPhone devices.
-4. Habitat-aware virtual scenes and touch controls.
-5. Add calibrated assets for the remaining animals.
-6. Add scientific measurement ranges, source citations and accessible fallback comparisons.
+1. Source and validate a licensed T. rex GLB (and USDZ counterpart if licence and conversion permit).
+2. Validate model scale/orientation and test tap placement and automatic placement on physical Android/iPhone devices where supported.
+3. Expand real-world virtual settings into habitat-appropriate scenes and refine touch controls.
+4. Add calibrated assets for the remaining animals.
+5. Add scientific measurement ranges, source citations and accessible fallback comparisons.
