@@ -28,6 +28,8 @@ jobs:
         run: |
           node --input-type=module --check < js/main.js
           node --input-type=module --check < js/animals.js
+          node --input-type=module --check < js/environment.js
+          node --input-type=module --check < js/ar/ar-manager.js
 
   deploy:
     needs: validate
