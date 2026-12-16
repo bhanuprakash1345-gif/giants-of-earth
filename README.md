@@ -48,13 +48,17 @@ giants-of-earth/
 - GLB / glTF (planned for detailed animal assets)
 - GitHub Pages (planned for public hosting)
 
+## Product direction: Mobile AR + Virtual Explorer
+
+Giants of Earth is being developed as one mobile-first website with two experiences: a Three.js virtual explorer and an augmented-reality camera mode. AR uses fixed estimated real-world scale by default. Placement methods depend on device support. See [ARCHITECTURE.md](./ARCHITECTURE.md) for the implementation plan and compatibility strategy.
+
 ## Next milestones
 
-1. Add scientifically sourced animal records and citations.
-2. Add detailed GLB models and loading states.
-3. Add side-by-side animal comparisons and more real-world references.
-4. Improve accessibility, mobile controls, and performance.
-5. Publish with GitHub Pages.
+1. Finish the mobile-first experience switcher and AR screen scaffold.
+2. Source and validate a licensed T. rex GLB (and USDZ for iPhone Quick Look where available).
+3. Test AR placement and true-scale calibration on physical Android and iPhone devices.
+4. Add habitat-aware virtual scenes and touch-friendly controls.
+5. Add calibrated models and documented measurements for the remaining animals.
 
 ## Scientific data policy
 
