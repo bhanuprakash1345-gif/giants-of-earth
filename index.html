@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
@@ -28,7 +30,12 @@
       <p class="intro-copy">Step into the scale of Earth's giants. Meet extraordinary animals, then see how they measure up against the world around us.</p>
     </section>
 
-    <section class="explorer" aria-label="3D animal scale explorer">
+    <nav class="experience-switch" aria-label="Choose an experience">
+      <button class="experience-tab active" type="button" data-mode="explorer"><span>◇</span><b>3D EXPLORER</b><small>Explore in a virtual world</small></button>
+      <button class="experience-tab" type="button" data-mode="ar"><span>◎</span><b>AR CAMERA</b><small>Bring a giant into your surroundings</small></button>
+    </nav>
+
+    <section class="explorer" id="explorer-view" aria-label="3D animal scale explorer">
       <aside class="side-panel">
         <div class="panel-heading"><span>01 / SELECT A GIANT</span><span class="tiny-cross">＋</span></div>
         <div id="animal-list" class="animal-list"></div>
@@ -64,6 +71,13 @@
         <div class="data-caveat"><b>FIELD NOTE</b><p>Animal dimensions vary between individuals and scientific estimates. Values shown here are rounded illustrative estimates, not exact measurements.</p></div>
       </aside>
     </section>
+    <section class="ar-experience" id="ar-view" hidden aria-label="Augmented reality experience">
+      <div class="ar-heading"><div><span class="eyebrow-label">REAL-WORLD SCALE / AUGMENTED REALITY</span><h2>Bring a giant into your world.</h2><p>Choose a specimen, check its model readiness, then launch your supported AR viewer.</p></div><span class="ar-mark">AR / 01</span></div>
+      <div class="ar-controls"><label for="ar-animal-select">SELECT SPECIMEN</label><select id="ar-animal-select" aria-label="Select animal"></select><div class="ar-scale-lock"><span>REAL-WORLD SCALE</span><b>LOCKED · 1:1</b></div></div>
+      <div class="ar-stage"><div class="ar-placeholder" id="ar-placeholder"><span class="ar-placeholder-icon">◎</span><h3>Preparing your AR specimen</h3><p id="ar-status">Checking whether a dimension-calibrated 3D model is available.</p><small>Camera permission is requested only when you launch an AR experience.</small></div><model-viewer id="ar-model" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" shadow-intensity="1" exposure="1" environment-image="neutral" interaction-prompt="auto" alt="Selected animal 3D model"></model-viewer></div>
+      <div class="ar-footnote"><b>PLACEMENT OPTIONS</b><span>Tap-to-place and automatic placement depend on the AR viewer supported by your phone. True scale stays locked; resizing is not enabled.</span></div>
+    </section>
+
     <footer class="footer"><span>GIANTS OF EARTH <b>— AN EXPLORATION OF SCALE</b></span><span>BUILT FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
   </main>
   <script type="module" src="./js/main.js"></script>
