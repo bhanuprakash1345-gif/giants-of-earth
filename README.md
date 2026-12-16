@@ -6,8 +6,9 @@ An immersive 3D scale-comparison experience for dinosaurs, extinct mammals, and 
 
 **Milestone 1 — 3D scale-comparison foundation**
 
-The first prototype includes:
+The current prototype includes:
 - A Three.js 3D scene with orbit, zoom, and pan controls.
+- A procedural real-world outdoor setting with rolling terrain, trees, rocks and a level comparison clearing.
 - A procedural Tyrannosaurus rex, human reference, and 15-metre building.
 - Selectable animal profiles with approximate length and height data.
 - A scale-aware ground grid and measurement guide.
@@ -56,8 +57,8 @@ Giants of Earth is being developed as one mobile-first website with two experien
 
 1. Finish the mobile-first experience switcher and AR screen scaffold.
 2. Source and validate a licensed T. rex GLB (and USDZ for iPhone Quick Look where available).
-3. Test AR placement and true-scale calibration on physical Android and iPhone devices.
-4. Add habitat-aware virtual scenes and touch-friendly controls.
+3. Test tap-to-place and automatic AR placement where supported, plus true-scale calibration on physical Android and iPhone devices.
+4. Expand habitat-aware real-world virtual scenes and touch-friendly controls.
 5. Add calibrated models and documented measurements for the remaining animals.
 
 ## Scientific data policy
