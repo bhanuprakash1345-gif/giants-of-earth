@@ -40,4 +40,29 @@ function loadDetailedModel(animal){if(!animal.modelPath)return;const requestedId
 function selectAnimal(animal){selected=animal;if(animalGroup){currentMixer=null;scene.remove(animalGroup);disposeGroup(animalGroup);animalGroup=new THREE.Group();scene.add(animalGroup);animalGroup.add(makeAnimal(animal));const max=Math.max(animal.length,15);controls.target.set(0,Math.max(2,animal.height*.42),0);camera.position.set(max*.9,Math.max(8,animal.height*1.1),max*1.35);controls.minDistance=Math.max(5,max*.35);controls.maxDistance=Math.max(70,max*3);controls.update();loadDetailedModel(animal);}
  $("stage-index").textContent="SPECIMEN "+animal.number;$("profile-number").textContent=animal.number;$("animal-era").textContent=animal.era;$("animal-name").textContent=animal.name;$("animal-scientific").textContent=animal.scientific;$("animal-description").textContent=animal.description;$("animal-length").innerHTML=animal.length.toFixed(1)+' <small>m</small>';$("animal-height").innerHTML=animal.height.toFixed(1)+' <small>m</small>';const ratio=animal.length/1.75;$("comparison-copy").textContent="About "+ratio.toFixed(1)+" times the height of a 1.75 m human when measured by total length.";$("comparison-value").textContent=ratio.toFixed(1)+"×";$("comparison-fill").style.width=Math.min(100,ratio/18*100)+"%";document.querySelectorAll(".animal-option").forEach(b=>b.classList.toggle("active",b.dataset.id===animal.id));}
 function buildList(){animals.forEach((a)=>{const button=document.createElement("button");button.className="animal-option";button.dataset.id=a.id;button.innerHTML='<span class="animal-thumb">'+a.icon+'</span><span><b>'+a.name+'</b><small>'+a.period.toUpperCase()+'</small></span><span class="option-arrow">↗</span>';button.addEventListener("click",()=>selectAnimal(a));list.append(button);});}
+
+const explorerView=document.querySelector("#explorer-view");
+const arView=document.querySelector("#ar-view");
+const modeTabs=document.querySelectorAll(".experience-tab");
+let arManagerLoaded=false;
+modeTabs.forEach(tab=>tab.addEventListener("click",()=>{
+  const mode=tab.dataset.mode;
+  const showAR=mode==="ar";
+  explorerView.hidden=showAR;
+  arView.hidden=!showAR;
+  modeTabs.forEach(item=>{
+    const active=item===tab;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  if(showAR&&!arManagerLoaded){
+    import("./ar/ar-manager.js").then(()=>{arManagerLoaded=true;}).catch(error=>{
+      console.error("AR experience could not be prepared:",error);
+      const message=document.querySelector("#ar-status");
+      if(message)message.textContent="The AR experience could not be loaded. Please try again in a supported browser.";
+    });
+  }
+  if(!showAR)requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+}));
+
 buildList();try{init();}catch(error){console.error(error);loading.innerHTML="3D SCENE COULD NOT START — TRY A MODERN BROWSER WITH WEBGL.";}
