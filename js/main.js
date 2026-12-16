@@ -1,12 +1,15 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { animals } from "./animals.js";
 
 const container=document.querySelector("#scene-container");
 const loading=document.querySelector("#scene-loading");
 const list=document.querySelector("#animal-list");
 const $=id=>document.getElementById(id);
-let scene,camera,renderer,controls,animalGroup,resizeObserver;
+let scene,camera,renderer,controls,animalGroup,resizeObserver,currentMixer=null;
+const clock=new THREE.Clock();
+const gltfLoader=new GLTFLoader();
 let selected=animals[0];
 
 function material(color,roughness=.82){return new THREE.MeshStandardMaterial({color,roughness});}
@@ -30,8 +33,11 @@ function init(){scene=new THREE.Scene();scene.fog=new THREE.Fog(0x202d24,35,100)
  const ground=addMesh(scene,new THREE.PlaneGeometry(180,180),material(0x28372b),[0,-.06,0],[-Math.PI/2,0,0]);ground.receiveShadow=true;const grid=new THREE.GridHelper(100,50,0x70806b,0x435344);grid.position.y=.005;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);const ring=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshBasicMaterial({color:0x9aaf87,transparent:true,opacity:.07}));ring.rotation.x=-Math.PI/2;ring.position.y=.012;scene.add(ring);
  animalGroup=new THREE.Group();scene.add(animalGroup);makeHuman(scene,8,0);makeBuilding(scene,-9,0,15);window.addEventListener("resize",resize);resizeObserver=new ResizeObserver(resize);resizeObserver.observe(container);selectAnimal(selected);animate();loading.classList.add("hidden");setTimeout(()=>loading.remove(),500);}
 function resize(){if(!renderer)return;const w=container.clientWidth,h=container.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
-function selectAnimal(animal){selected=animal;if(animalGroup){scene.remove(animalGroup);animalGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();});animalGroup=makeAnimal(animal);scene.add(animalGroup);const max=Math.max(animal.length,15);const targetX=animal.type==="sauropod"?0:0;controls.target.set(targetX,Math.max(2,animal.height*.42),0);camera.position.set(max*.9,Math.max(8,animal.height*1.1),max*1.35);controls.minDistance=Math.max(5,max*.35);controls.maxDistance=Math.max(70,max*3);controls.update();}
+function animate(){requestAnimationFrame(animate);const delta=clock.getDelta();if(currentMixer)currentMixer.update(delta);controls.update();renderer.render(scene,camera);}
+function disposeGroup(group){if(!group)return;group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(mat=>{for(const value of Object.values(mat)){if(value&&value.isTexture)value.dispose();}mat.dispose();});}});}
+function frameAnimal(animal){const max=Math.max(animal.length,15);controls.target.set(0,Math.max(2,animal.height*.42),0);camera.position.set(max*.9,Math.max(8,animal.height*1.1),max*1.35);controls.minDistance=Math.max(5,max*.35);controls.maxDistance=Math.max(70,max*3);controls.update();}
+function loadDetailedModel(animal){if(!animal.modelPath)return;const requestedId=animal.id;gltfLoader.load(animal.modelPath,gltf=>{if(selected.id!==requestedId)return;const model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model);const size=bounds.getSize(new THREE.Vector3());if(size.z>0){const scale=animal.length/size.z;model.scale.setScalar(scale);}const scaledBounds=new THREE.Box3().setFromObject(model);const center=scaledBounds.getCenter(new THREE.Vector3());model.position.x-=center.x;model.position.z-=center.z;model.position.y-=scaledBounds.min.y;animalGroup.clear();animalGroup.add(model);if(gltf.animations.length){currentMixer=new THREE.AnimationMixer(model);const idle=THREE.AnimationClip.findByName(gltf.animations,"Idle")||gltf.animations[0];currentMixer.clipAction(idle).play();}frameAnimal(animal);},undefined,error=>{console.error("Detailed model could not be loaded:",error);});}
+function selectAnimal(animal){selected=animal;if(animalGroup){currentMixer=null;scene.remove(animalGroup);disposeGroup(animalGroup);animalGroup=new THREE.Group();scene.add(animalGroup);animalGroup.add(makeAnimal(animal));const max=Math.max(animal.length,15);controls.target.set(0,Math.max(2,animal.height*.42),0);camera.position.set(max*.9,Math.max(8,animal.height*1.1),max*1.35);controls.minDistance=Math.max(5,max*.35);controls.maxDistance=Math.max(70,max*3);controls.update();loadDetailedModel(animal);}
  $("stage-index").textContent="SPECIMEN "+animal.number;$("profile-number").textContent=animal.number;$("animal-era").textContent=animal.era;$("animal-name").textContent=animal.name;$("animal-scientific").textContent=animal.scientific;$("animal-description").textContent=animal.description;$("animal-length").innerHTML=animal.length.toFixed(1)+' <small>m</small>';$("animal-height").innerHTML=animal.height.toFixed(1)+' <small>m</small>';const ratio=animal.length/1.75;$("comparison-copy").textContent="About "+ratio.toFixed(1)+" times the height of a 1.75 m human when measured by total length.";$("comparison-value").textContent=ratio.toFixed(1)+"×";$("comparison-fill").style.width=Math.min(100,ratio/18*100)+"%";document.querySelectorAll(".animal-option").forEach(b=>b.classList.toggle("active",b.dataset.id===animal.id));}
 function buildList(){animals.forEach((a)=>{const button=document.createElement("button");button.className="animal-option";button.dataset.id=a.id;button.innerHTML='<span class="animal-thumb">'+a.icon+'</span><span><b>'+a.name+'</b><small>'+a.period.toUpperCase()+'</small></span><span class="option-arrow">↗</span>';button.addEventListener("click",()=>selectAnimal(a));list.append(button);});}
 buildList();try{init();}catch(error){console.error(error);loading.innerHTML="3D SCENE COULD NOT START — TRY A MODERN BROWSER WITH WEBGL.";}
